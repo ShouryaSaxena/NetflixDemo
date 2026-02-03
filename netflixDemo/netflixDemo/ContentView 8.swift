@@ -16,37 +16,41 @@ struct ProfilePage: View {
                 .fill(Color.white)
                 .frame(height: 55)
             ScrollView {
-                HStack(alignment: .center) {
-                    Image(systemName: "plus")
-                        .resizable()
-                        .frame(width: 20, height: 20)
-                    Spacer()
-                    HStack(spacing: 20) {
-                        Text ("\(Image(systemName: "lock")) shouryasaxena01  \(Image(systemName: "chevron.down"))")
-                            .font(Font.system(size: 15, weight: .bold, design: .default))
-                            
-                        NavigationLink(destination: ProfilePage()) {
-                            Image("threadsLogo")
-                                .resizable()
-                                .frame(width: 40, height: 25)
-                                .foregroundColor(Color.black)
-                        }
-                        NavigationLink(destination: ProfilePage()) {
-                            Image(systemName: "line.horizontal.3")
-                                .resizable()
-                                .frame(width: 20, height: 15)
-                                .foregroundColor(Color.black)
-                        }
-                    }
-                    
-                }
-                .padding(EdgeInsets(top: 0, leading: 10, bottom: 0, trailing: 10))
-                
+                ProfileTopBar()
                 ProfileInfo()
             }
         }.ignoresSafeArea()
     }
         
+}
+struct ProfileTopBar: View {
+    var body: some View {
+        HStack(alignment: .center) {
+            Image(systemName: "plus")
+                .resizable()
+                .frame(width: 20, height: 20)
+            Spacer()
+            HStack(spacing: 20) {
+                Text ("\(Image(systemName: "lock")) shouryasaxena01  \(Image(systemName: "chevron.down"))")
+                    .font(Font.system(size: 15, weight: .bold, design: .default))
+                    
+                NavigationLink(destination: ProfilePage()) {
+                    Image("threadsLogo")
+                        .resizable()
+                        .frame(width: 40, height: 25)
+                        .foregroundColor(Color.black)
+                }
+                NavigationLink(destination: ProfilePage()) {
+                    Image(systemName: "line.horizontal.3")
+                        .resizable()
+                        .frame(width: 20, height: 15)
+                        .foregroundColor(Color.black)
+                }
+            }
+            
+        }
+        .padding(EdgeInsets(top: 0, leading: 10, bottom: 40, trailing: 10))
+    }
 }
 
 
@@ -120,10 +124,49 @@ struct ProfileInfo: View {
                 }
                 Spacer()
             }
+            Text("Frequently Inactive 💫 (Coz there's nothing to post here!😪)")
+                .font(.system(size: 15, weight: .regular))
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+                .padding(EdgeInsets(top: 10, leading: 20, bottom: 10, trailing: 0))
         }
-        Text("Hello, World!")
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-            .padding(EdgeInsets(top: 10, leading: 20, bottom: 10, trailing: 20))
+        
+        HStack {
+            ZStack {
+                Rectangle()
+//                    .frame(width: 150, height: 30)
+                    .background(Color.blue)
+                    .opacity(0.05)
+                    .cornerRadius(5)
+                Text("Edit profile")
+                    .font(.system(size: 13, weight: .medium))
+                    .foregroundColor(Color.black)
+            }
+            ZStack {
+                Rectangle()
+//                    .frame(width: 150, height: 30)
+                    .background(Color.blue)
+                    .opacity(0.05)
+                    .cornerRadius(5)
+                Text("Share Profile")
+                    .font(.system(size: 13, weight: .medium))
+                    .foregroundColor(Color.black)
+            }
+            ZStack {
+                Rectangle()
+                    .frame(width: 30, height: 25)
+                    .background(Color.blue)
+                    .opacity(0.05)
+                    .cornerRadius(5)
+                Image(systemName: "person.and.person")
+                    .font(.system(size: 15, weight: .regular))
+                    
+            }
+            
+            
+        }
+        .padding(.horizontal)
+        
+        
     }
 }
 

@@ -11,82 +11,62 @@ var PostList = ["1","2","3","4","5","6","7","8","9","10"]
 //var categoryList = ["Action & Thriller","Horror","Comedy","Drama","Romance"]
 
 struct ContentView2: View {
-    
-    @State var isLiked: Bool = false
-    @State var likeCount: Int = Int.random(in: 0...10000)
     var body: some View {
-        NavigationStack {
-            TabView {
-                VStack{
-                    Rectangle()
-                        .fill(Color.white)
-                        .frame(height: 60)
-                    ScrollView{
-                        VStack(spacing: 20){
-                            HStack(alignment: .center) {
-                                Image(systemName: "plus")
-                                    .resizable()
-                                    .frame(width: 30, height: 27)
-                                Spacer()
-                                Text ("Instagram")
-                                    .font(Font.system(size: 18, weight: .bold, design: .default))
-                                    
-                                Spacer()
-                                NavigationLink(destination: ProfilePage()) {
-                                    Image(systemName: "heart")
-                                        .resizable()
-                                        .frame(width: 30, height: 27)
-                                }
-                                
-                            }
-                            .padding(.horizontal)
-                            StorySection
-                            FeedSection(
-                                isLiked: $isLiked, likeCount: $likeCount
-                            )
-                        }
-                    }
-                }.ignoresSafeArea()
-                    .tabItem {
-                        Image(systemName: "house")
-    //                    Text("Home")
-                    }
-                ProfilePage()
-                    .tabItem {
-                        Image(systemName: "play.rectangle.fill")
-    //                    Text("Profile")
-                    }
-                ProfilePage()
-                    .tabItem {
-                        Image(systemName: "paperplane")
-    //                    Text("Profile")
-                    }
-                ProfilePage()
-                    .tabItem {
-                        Image(systemName: "magnifyingglass")
-    //                    Text("Profile")
-                    }
-                ProfilePage()
-                    .tabItem {
-                        Image(systemName: "person.fill")
-    //                    Text("Profile")
-                    }
-                
-            
+        TabView {
+            NavigationStack {
+                HomePageView()
             }
-            
-            .tint(.black)
-            .clipped()
-            .ignoresSafeArea()
-            
+            .tabItem {
+                Image(systemName: "house")
+                Text("Home")
+            }
         }
-        .navigationTitle("Navigation")
+        .tint(.black)
+        .ignoresSafeArea()
     }
 }
+
+
+struct HomePageView: View {
+    var body: some View {
+        VStack(spacing: 0) {
+
+            Rectangle()
+                .fill(Color.white)
+                .frame(height: 60)
+
+            TopSection()
+            StorySection
+
+            FeedSection   // List lives here
+        }
+        .ignoresSafeArea()
+    }
+}
+
 
 // UI for The Top 3 icons of the Home Page.
 //------------------------------------------------------------
 
+struct TopSection: View {
+    var body: some View {
+        HStack(alignment: .center) {
+            Image(systemName: "camera")
+                .resizable()
+                .frame(width: 30, height: 27)
+                
+            Spacer()
+            Image(systemName: "heart")
+                .resizable()
+                .frame(width: 30, height: 27)
+            Image(systemName: "paperplane")
+                .resizable()
+                .frame(width: 30, height: 27)
+            
+        }
+        .padding(.horizontal)
+    }
+}
 
 
 // UI for Stories Section of the Home Page.
@@ -95,14 +75,16 @@ struct ContentView2: View {
 var StorySection: some View {
     ScrollView(.horizontal){
         HStack{
-            ForEach(0..<50) { index in
-                VStack{
+            ForEach(PostList, id: \.self) { index in
+                NavigationLink {
+                    PostDetailView(imageName: index)
+                } label: {
                     Circle()
                         .frame(width: 80, height: 80)
                         .scaleEffect(1)
-                    Text("shourya")
-                        .font(Font.system(size: 12, weight: .bold, design: .default))
                 }
+                .buttonStyle(.plain)
+                
             }
         }
         
@@ -114,118 +96,80 @@ var StorySection: some View {
 // UI for Feeds Section of the Home Page.
 //------------------------------------------------------------
 
-struct FeedSection: View {
-//    
-    @Binding var isLiked: Bool
-    @Binding var likeCount: Int
-    
-    var body: some View {
-        VStack(spacing: 10){
-            ForEach(PostList, id: \.self) { index in
-                VStack(alignment: .leading, spacing: 5){
-                    
-            //        POST HEADER
-                    HStack{
+var FeedSection: some View {
+    List {
+        ForEach(PostList, id: \.self) { index in
+            VStack(alignment: .leading, spacing: 10) {
+
+                // POST HEADER
+                HStack {
+                    NavigationLink {
+                        ProfilePage()
+                    } label: {
                         ProfilePicture
-                        VStack(alignment: .leading, spacing: -2){
+                        VStack(alignment: .leading, spacing: -2) {
                             Text("Shourya Saxena")
                                 .font(.headline)
                                 .padding(3)
+
                             Text("\(Image(systemName: "music.note")) Boulevards of Broken Dreams")
                                 .font(.subheadline)
-                                .foregroundColor(Color.black.opacity(0.6))
-                            
+                                .foregroundColor(.black.opacity(0.6))
                         }
                         Spacer()
                         Image(systemName: "ellipsis")
-                            .frame(width: 15, height: 15)
-                            .foregroundColor(Color.black)
-     
                     }
-                    .padding(20)
-                    
-                    //        POST IMAGE
-                    ZStack {
-                        Image("\(index)")
-                            .resizable()
-                            .scaledToFill()
-                            .frame(height: 500)
-                            .clipped()
-                        ZStack{
-                            Circle()
-                                .frame(width: 25, height: 25)
-                                .foregroundColor(Color.black.opacity(0.5))
-                            Image(systemName: "speaker.wave.3.fill")
-                                .resizable()
-                                .frame(width: 12, height: 10)
-                                .foregroundColor(Color.white)
-                                
-                        }.offset(x: 140, y: 220)
-                            
-                    }
-
-                    
-                    VStack(alignment: .center, spacing: 0){
-                        
-        //           Post's Reaction counts and Bookmarks Section
-                        
-                        HStack(spacing: 10){
-                            HStack (spacing: 5){
-                                Button {
-                                    isLiked.toggle()
-                                    likeCount += isLiked ? 1 : -1
-                                } label: {
-                                    Image(systemName: isLiked ? "heart.fill" : "heart")
-                                     .resizable()
-                                     .frame(width: 20, height: 20)
-                                     .foregroundColor( isLiked ? .red : .black)
-                                }
-                                
-                                Text("\(likeCount)").font(Font.system(size: 12, weight: .semibold))
-                            }
-                            HStack (spacing: 5){
-                                Image(systemName: "bubble.right")
-                                    .resizable()
-                                    .frame(width: 20, height: 20)
-                                Text("\(Int.random(in: 0...10000))").font(Font.system(size: 12, weight: .semibold))
-                            }
-                            HStack (spacing: 5){
-                                Image(systemName: "paperplane")
-                                    .resizable()
-                                    .frame(width: 20, height: 20)
-                                Text("\(Int.random(in: 0...10000))").font(Font.system(size: 12, weight: .semibold))
-                            }
-                            
-                            Spacer()
-                            
-                            Image(systemName: "bookmark")
-                                .resizable()
-                                .frame(width: 17, height: 20)
-                                .padding(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 25))
-                            
-                        }
-                        .padding(EdgeInsets(top: 10, leading: 25, bottom: 0, trailing: 0))
-                        
-                        HStack{
-                            Spacer()
-                            Text("View all \(Int.random(in: 0...10000)) comments").font(Font.system(size: 12, weight: .semibold))
-                                .foregroundColor(.gray)
-                            Spacer()
-                        }
-                        
-         //              Caption & Hashtags Section
-                        
-                        
-                        
-                    }
-                    
                     
                 }
+                .padding(.horizontal)
+
+                // POST IMAGE (navigation stays intact)
+                Image("\(index)")
+                    .resizable()
+                    .scaledToFill()
+                    .frame(height: 500)
+                    .clipped()
+//                NavigationLink {
+//                    PostDetailView(imageName: index)
+//                } label: {
+//                    Image("\(index)")
+//                        .resizable()
+//                        .scaledToFill()
+//                        .frame(height: 500)
+//                        .clipped()
+//                }
+//                .buttonStyle(.plain)
+
+                // POST ACTIONS
+                HStack(spacing: 10) {
+                    ReactionView(icon: "heart")
+                    ReactionView(icon: "message")
+                    ReactionView(icon: "paperplane")
+
+                    Spacer()
+
+                    Image(systemName: "bookmark")
+                        .resizable()
+                        .frame(width: 17, height: 20)
+                }
+                .padding(.horizontal)
+
+                HStack {
+                    Spacer()
+                    Text("View all comments")
+                        .font(.caption)
+                        .foregroundColor(.gray)
+                    Spacer()
+                }
             }
+            .listRowInsets(EdgeInsets())       // full width
+            .listRowSeparator(.hidden)         // no dividers
         }
-        .shadow(color:Color.gray, radius: 5)
     }
+    .listStyle(.plain)
+    .padding(EdgeInsets(top: 20, leading: 0, bottom: 10, trailing: 0))
 }
+
 
 
 
@@ -245,3 +189,4 @@ var ProfilePicture: some View {
 #Preview {
     ContentView2()
 }
+
