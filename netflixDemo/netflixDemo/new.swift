@@ -6,17 +6,21 @@
 //
 
 
-
 import SwiftUI
-var movieList1 = ["1","2","3","4","5","6","7","8","9","10"]
+var movieList1 = ["11","2","3","4","5","6","7","8","9","10"]
 
 struct newView: View {
+    @Environment(\.colorScheme) var colorScheme
+    var backgroundColor: Color {
+        colorScheme == .dark ? Color.black : Color.white
+    }
+
     var body: some View {
         
         NavigationStack{
               VStack{
                   Rectangle()
-                    .fill(Color.white)
+                    .fill(backgroundColor)
                     .frame(height: 60)
                     .padding(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 0))
                   
@@ -32,10 +36,14 @@ struct newView: View {
     
 }
 struct SearchBar: View {
+    @Environment(\.colorScheme) var colorScheme
+    var backgroundColor: Color {
+        colorScheme == .dark ? Color.black : Color.white
+    }
     var body: some View {
         ZStack{
             Rectangle()
-                .fill(Color.black.opacity(0.03))
+                .fill(backgroundColor == .white ? Color.black.opacity(0.05):Color.white.opacity(1))
                 .frame(height: 40)
                 .cornerRadius(40)
             HStack{
@@ -83,11 +91,20 @@ struct MessagesTopBar: View {
 
 struct MessageBody: View {
     var body: some View {
+        MessagesTopBar()
         List {
-            VStack{
-                MessagesTopBar()
+            VStack(spacing: 10){
+                
                 SearchBar()
                 ScrollingMessageBubbles()
+                HStack{
+                    Text("Messages")
+                    Spacer()
+                    Text("Requests")
+                        .foregroundColor(Color.blue)
+                }
+                .padding(EdgeInsets(top: 0, leading: 10, bottom: 10, trailing: 10))
+                .bold()
                 
                 ForEach(movieList1, id: \.self) { index in
                     HStack(spacing:20){
@@ -111,7 +128,7 @@ struct MessageBody: View {
                             .padding(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 20))
                     }
                     
-                    .padding(EdgeInsets(top: 20, leading: 10, bottom: 20, trailing: 10))
+                    .padding(EdgeInsets(top: 0, leading: 10, bottom: 20, trailing: 10))
                 }
             }
             .listRowInsets(EdgeInsets())
@@ -125,6 +142,10 @@ struct MessageBody: View {
 }
 
 struct ScrollingMessageBubbles: View {
+    @Environment(\.colorScheme) var colorScheme
+    var backgroundColor: Color {
+        colorScheme == .dark ? Color.black : Color.white
+    }
     var body: some View {
         ScrollView(.horizontal, showsIndicators: false){
             HStack{
@@ -133,28 +154,36 @@ struct ScrollingMessageBubbles: View {
                         Image("profilePic")
                             .resizable()
                             .frame(width: 80, height: 80)
+                            .cornerRadius(80)
+                            .overlay(RoundedRectangle(cornerRadius: 80).stroke(backgroundColor, lineWidth: 9))
                         
-                        ZStack {
-                            Image(systemName: "bubble.left.fill")
-                                .resizable()
-                            
-                                .frame(width: 80, height: 50)
-                                .scaledToFit()
-                                .foregroundColor(Color.white)
-                                .clipped()
-                                .shadow(color: Color.black.opacity(0.3), radius: 5, x: 0, y: 0)
-                            Text("Try sharing a song...")
-                                .font(.system(size: 12, weight: .light, design: .default))
-                                .foregroundColor(Color.gray)
-                                .frame(width: 70)
-                                .offset(x: 0, y: -5)
-                            
-                        }.offset(x: 0, y: -40)
+                        if index <= movieList[2] {
+                            ZStack {
+                                Image(systemName: "bubble.left.fill")
+                                    .resizable()
+                                
+                                    .frame(width: 80, height: 50)
+                                    .scaledToFit()
+                                    .foregroundColor(Color.white)
+                                    .clipped()
+                                    .shadow(color: Color.black.opacity(0.3), radius: 5, x: 0, y: 0)
+                                Text("Today's vibe...")
+                                    .font(.system(size: 12, weight: .light, design: .default))
+                                    .foregroundColor(Color.black)
+                                    .frame(width: 70)
+                                    .offset(x: 0, y: -5)
+                                
+                            }.offset(x: 0, y: -40)
+                        }
                     }
+                    
+                    .padding(EdgeInsets(top: 0, leading: 10, bottom: 0, trailing: 0))
                 }
                 
             }
+            .frame(minHeight: 150)
         }
+        
         .padding(EdgeInsets(top: 10, leading: 10, bottom: 0, trailing: 0))
         
     }

@@ -10,7 +10,14 @@ struct ProfilePage: View {
     
     @State private var isFollowing: Bool = false
     @State private var followerCount: Int = Int.random(in: 10...1000)
+    
+    @Environment(\.colorScheme) var colorScheme
+    var backgroundColor: Color {
+        colorScheme == .dark ? Color.black : Color.white
+    }
+    
     var body: some View {
+        
         VStack {
             Rectangle()
                 .fill(Color.white)
@@ -18,17 +25,25 @@ struct ProfilePage: View {
             ScrollView {
                 ProfileTopBar()
                 ProfileInfo()
+                GridOptions()
+                PostGridView()
             }
         }.ignoresSafeArea()
     }
         
 }
+
 struct ProfileTopBar: View {
+    @Environment(\.colorScheme) var colorScheme
+    var backgroundColor: Color {
+        colorScheme == .dark ? Color.black : Color.white
+    }
     var body: some View {
         HStack(alignment: .center) {
             Image(systemName: "plus")
                 .resizable()
                 .frame(width: 20, height: 20)
+            
             Spacer()
             HStack(spacing: 20) {
                 Text ("\(Image(systemName: "lock")) shouryasaxena01  \(Image(systemName: "chevron.down"))")
@@ -47,6 +62,7 @@ struct ProfileTopBar: View {
                         .foregroundColor(Color.black)
                 }
             }
+            
             
         }
         .padding(EdgeInsets(top: 0, leading: 10, bottom: 40, trailing: 10))
@@ -167,6 +183,56 @@ struct ProfileInfo: View {
         .padding(.horizontal)
         
         
+    }
+}
+
+struct GridOptions: View {
+    var body: some View {
+        HStack(spacing: 20) {
+            Spacer()
+            Image(systemName: "square.grid.3x3.fill")
+                .resizable()
+                .frame(width: 25, height: 25)
+            Spacer()
+            Image(systemName: "play.rectangle")
+                .resizable()
+                .frame(width: 25, height: 25)
+            Spacer()
+            Image(systemName: "repeat")
+                .resizable()
+                .frame(width: 25, height: 30)
+            Spacer()
+            Image(systemName: "person.crop.square")
+                .resizable()
+                .frame(width: 25, height: 25)
+            Spacer()
+        }
+        .padding(.top, 20)
+        
+    }
+}
+var column = [
+    GridItem(.flexible(minimum: 50,maximum: 150), spacing: 2),
+    GridItem(.flexible(minimum: 50,maximum: 150), spacing: 2),
+    GridItem(.flexible(minimum: 50,maximum: 150), spacing: 2)
+]
+
+struct PostGridView: View {
+    var body: some View {
+        ScrollView{
+            LazyVGrid(columns: column, alignment: .leading, spacing: 2) {
+                ForEach(movieList1, id: \.self) { item in
+                    Image("\(item)")
+                        .resizable()
+                        .scaledToFit()
+                        .frame(height: 200)
+                        .clipped()
+                        .background(.black)
+                }
+            }
+        }
+
+        .padding(EdgeInsets(top: 0, leading: 2, bottom: 0, trailing: 2))
     }
 }
 
