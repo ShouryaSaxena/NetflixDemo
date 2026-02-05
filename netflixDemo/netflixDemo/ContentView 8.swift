@@ -6,6 +6,9 @@
 //
 
 import SwiftUI
+var movies: [String] = []
+
+
 struct ProfilePage: View {
     
     @State private var isFollowing: Bool = false
@@ -212,20 +215,24 @@ struct GridOptions: View {
     }
 }
 var column = [
-    GridItem(.flexible(minimum: 50,maximum: 150), spacing: 2),
-    GridItem(.flexible(minimum: 50,maximum: 150), spacing: 2),
-    GridItem(.flexible(minimum: 50,maximum: 150), spacing: 2)
+    GridItem(.flexible(minimum: 50,maximum: .infinity), spacing: 2),
+    GridItem(.flexible(minimum: 50,maximum: .infinity), spacing: 2),
+    GridItem(.flexible(minimum: 50,maximum: .infinity), spacing: 2)
 ]
+
+
 
 struct PostGridView: View {
     var body: some View {
         ScrollView{
             LazyVGrid(columns: column, alignment: .leading, spacing: 2) {
-                ForEach(movieList1, id: \.self) { item in
-                    Image("\(item)")
+                ForEach(Array(movies.indices.reversed()), id: \.self) { item in
+                    Image("\(movies[item])")
                         .resizable()
                         .scaledToFit()
-                        .frame(height: 200)
+                        .frame(maxHeight: .infinity)
+                        .frame(minHeight: 200)
+                        .aspectRatio(1/1.5, contentMode: .fill)
                         .clipped()
                         .background(.black)
                 }
